@@ -35,6 +35,8 @@ bindsym XF86AudioMute exec --no-startup-id playerctl next
 floating_modifier $mod
 
 set $virtmgr "sh /home/chloe/Documents/QEMU-KVM/openVirtManager.sh"
+set $comfyui "/home/chloe/local/comfyui/background.sh"
+#set $comfyui "/home/chloe/comfyui-generator/generate.sh --event random"
 
 set $hidemouse "sh -c 'eval `xdotool getdisplaygeometry --shell`; xdotool mousemove $((WIDTH/2)) $((HEIGHT))'"
 set $movemouse "sh -c 'eval `xdotool getactivewindow getwindowgeometry --shell`; xdotool mousemove $((X+WIDTH/2)) $((Y+HEIGHT/16))'"
@@ -46,6 +48,8 @@ bindsym $mod+Return exec i3-sensible-terminal; exec --no-startup-id $delaymovemo
 bindsym $mod+Shift+f split toggle, exec librewolf; exec --no-startup-id $delaymovemouse
 bindsym $mod+Shift+c split toggle, exec "kitty"; exec --no-startup-id $delaymovemouse
 bindsym $mod+Shift+t split toggle, exec "urxvt"; exec --no-startup-id $delaymovemouse
+
+bindsym $mod+Shift+w exec --no-startup-id $comfyui
 
 # kill focused window
 bindsym $mod+Shift+q kill
@@ -197,13 +201,20 @@ workspace $ws4 gaps right 957px
 workspace $ws4 gaps inner 6px
 workspace $ws4 gaps left 0px
 
-exec --no-startup-id picom --vsync --backend glx --unredir-if-possible --blur-method kawase --blur-strength 5 --corner-radius 16 --rounded-corners-exclude "!I3_FLOATING_WINDOW@:c" -c -r 4 -l -4 -t -4 --shadow-color "#FFFFFF" --shadow-exclude "window_type *= 'menu' || window_type = 'tooltip' || window_type = 'combo' || window_type = 'dnd' || window_type = 'notification' || role = 'Popup'" --blur-background-exclude "!(class_g = 'kitty' || class_g = 'Gnome-terminal')"
+workspace $ws5 gaps vertical 0px
+workspace $ws5 gaps right    0px
+workspace $ws5 gaps inner    6px
+workspace $ws5 gaps left     957px
 
-exec_always --no-startup-id feh --bg-fill ~/wallpaper.jpg
+#exec --no-startup-id picom --vsync --backend glx --unredir-if-possible --blur-method kawase --blur-strength 5 --corner-radius 16 --rounded-corners-exclude "!I3_FLOATING_WINDOW@:c" -c -r 4 -l -4 -t -4 --shadow-color "#FFFFFF" --shadow-exclude "window_type *= 'menu' || window_type = 'tooltip' || window_type = 'combo' || window_type = 'dnd' || window_type = 'notification' || role = 'Popup'" --blur-background-exclude "!(class_g = 'kitty' || class_g = 'Gnome-terminal')"
+
+exec --no-startup-id picom --vsync --backend glx --unredir-if-possible --blur-method dual_kawase --blur-strength 3 --corner-radius 16 --rounded-corners-exclude "!I3_FLOATING_WINDOW@:c" -c -r 4 -l -4 -t -4 --shadow-color "#FFFFFF" --shadow-exclude "window_type *= 'menu' || window_type = 'tooltip' || window_type = 'combo' || window_type = 'dnd' || window_type = 'notification' || role = 'Popup'" --blur-background-exclude "!(class_g = 'kitty' || class_g = 'Gnome-terminal')"
+
+exec_always --no-startup-id feh --bg-fill ~/wallpaper.png
 
 exec_always --no-startup-id xset s off -dpms # disables Display Power Management Signaling
 
-exec_always --no-startup-id setxkbmap es
+exec_always --no-startup-id setxkbmap us
 
 exec_always --no-startup-id $virtmgr
 

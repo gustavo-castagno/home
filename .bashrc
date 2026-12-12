@@ -130,9 +130,9 @@ if command -v tmux >/dev/null && [[ $- == *i* ]] && [[ -z "$TMUX" ]]; then
     main_clients=$(tmux ls -F '#{session_name} #{session_attached}' 2>/dev/null \
         | awk '$1 == "main" {print $2}')
     if [[ -n "$main_clients" && "$main_clients" -gt 0 ]]; then
-        tmux new \; set destroy-unattached on && exit # extra session dies when its window closes
+        tmux new \; set destroy-unattached on # extra session dies when its window closes
     else
-        tmux new -A -s main && exit                   # attach to main, or create it if missing
+        tmux new -A -s main && exit           # attach to main, or create it if missing
     fi
     unset main_clients
 fi
